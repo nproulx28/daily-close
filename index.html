@@ -57,6 +57,7 @@ h2{font-size:26px;font-weight:400;margin:16px 0 0}ol{list-style:none;margin:2px 
 #next{text-align:center;margin:10px 0 0;font-size:20px;color:#5d5670}
 #peek{position:fixed;z-index:4;bottom:32px;left:50%;transform:translateX(-50%);padding:0 24px;white-space:nowrap}
 @media(max-width:480px){header{padding:12px 12px 0;font-size:22px}#pips{gap:3px}#pips button{width:19px}#pips .now{width:42px}header>:last-child{gap:5px}}
+.start header>:first-child,.start #pips{visibility:hidden}.start #top{padding-top:13vh}.start h1{font-size:clamp(76px,13vw,176px)}.start #hint{font-size:clamp(25px,2.8vw,40px);text-wrap:balance}.start #peek{height:68px;padding:0 48px;font-size:38px}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:.01s!important}}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="f" viewBox="0 0 12 15"><path fill="#ff5a36" d="M5 0h2v2h1v2h1v1h1v2h1v5h-1v1h-1v1h-1v1H4v-1H3v-1H2v-1H1V7h1V5h1v2h1V4h1z"/><path fill="#ffd27a" d="M6 7h1v2h1v4H7v1H5v-1H4v-3h1V9h1z"/></symbol></svg>
@@ -191,9 +192,10 @@ async function finale(fresh){const p=score()/1000;if(fresh){fog(false);await dow
  qi=-1;stats();$("q").textContent=p==1?"You made it!":pct()+"% across";$("hint").textContent=fresh?"":"Tap a square to see an answer";
  if(fresh){SFX.end(p==1?8:p>=.5?5:3);if(p>=.5){pose("up");confetti(["#ff5a36","#ffd27a","#ffffff","#d9452f"])}await wait(1700);pose("stand");$("hint").textContent="Tap a square to see an answer"}sheet(true)}
 draw();pose("stand");scene=()=>put(...road());scene();
-if(D){if(done()){sync();finale(false)}else{const g=got().length;cam(before(g));load(g,true);ready()}
+if(D){if(done()){sync();finale(false)}else{const g=got().length;cam(before(g));if(g){load(g,true);ready()}else intro()}
  pips.forEach((b,i)=>b.onclick=()=>{if(!done())return;fxId++;sheet(false);fog(false);scene=()=>put(...road());cam(before(i));load(i);reveal(false)})}
 else{$("q").textContent=num<1?"Coming soon":"That's a wrap";$("rigs").hidden=$("pips").hidden=true;stats();if(num>0){cam(1);$("join").hidden=$("big").hidden=$("line").hidden=$("week").hidden=$("share").hidden=$("next").hidden=true;board();sheet(true)}}
+function intro(){qi=-1;clear();document.body.className="start";$("q").textContent="Daily Close";$("hint").textContent="5 finance questions to cross the Golden Gate";stats();peek("Start",()=>{load(0,true);ready()});$("peek").focus({preventScroll:true})}
 let rz;addEventListener("resize",()=>{clearTimeout(rz);rz=setTimeout(()=>{draw();scene()},120)});
 $("shut").onclick=()=>{sheet(false);$("peek").focus({preventScroll:true})};$("app").addEventListener("click",e=>{if(!e.target.closest("header")&&$("sheet").classList.contains("up"))$("shut").click()});addEventListener("keydown",e=>{if(e.key=="Escape"&&$("sheet").classList.contains("up"))$("shut").click()});
 let y0=null;$("shut").addEventListener("touchstart",e=>y0=e.touches[0].clientY,{passive:true});$("shut").addEventListener("touchend",e=>{if(y0!=null&&e.changedTouches[0].clientY-y0>30)$("shut").click();y0=null});
